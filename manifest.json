@@ -1,0 +1,23 @@
+{
+  "name": "Ruang Curhat",
+  "short_name": "Ruang Curhat",
+  "description": "Curhat pribadi dan publik dengan suasana tenang.",
+  "start_url": "/sahari-web/",
+  "scope": "/sahari-web/",
+  "display": "standalone",
+  "background_color": "#fce7f3",
+  "theme_color": "#a855f7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://saharih183-beep.github.io/sahari-web/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://saharih183-beep.github.io/sahari-web/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
