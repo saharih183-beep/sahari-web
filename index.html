@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="id">
-<head><link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#a855f7">
+<head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://dns.google; frame-src https://sahari-e1772.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ruang Curhat</title>
+<title>Self Talk</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%20120%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27lg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ff6b9a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237c5cf0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27120%27%20height%3D%27120%27%20rx%3D%2732%27%20fill%3D%27url%28%23lg%29%27/%3E%3Cpath%20d%3D%27M60%2025C37%2025%2021%2039%2021%2058C21%2068%2025.500%2076%2033%2081.500L28%2098L47.500%2089C51.500%2090%2055.500%2090.500%2060%2090.500C83%2090.500%2099%2077%2099%2058S83%2025%2060%2025Z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M60%2076C48%2068.500%2041%2061.500%2041%2053.500C41%2047.500%2045.500%2043%2051%2043C55%2043%2058.200%2045.200%2060%2048.500C61.800%2045.200%2065%2043%2069%2043C74.500%2043%2079%2047.500%2079%2053.500C79%2061.500%2072%2068.500%2060%2076Z%27%20fill%3D%27url%28%23lg%29%27/%3E%3Cpath%20d%3D%27M99%2012l3.200%207.800L110%2023l-7.800%203.200L99%2034l-3.200-7.800L88%2023l7.800-3.200Z%27%20fill%3D%27%23ffe08a%27/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Nunito:wght@400;600;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff3f0;--card:#fff;--ink:#3a2c3f;--mute:#8d7b92;--acc:#ff6b9a;--acc2:#7c5cf0;--line:#f1dfe3;--dot:rgba(124,92,240,.10);--shadow:0 12px 32px rgba(124,92,240,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121f;--card:#241d33;--ink:#f3eaf8;--mute:#a99bb3;--acc:#ff8fb0;--acc2:#a68bff;--line:#392e4b;--dot:rgba(255,255,255,.06);--shadow:0 12px 32px rgba(0,0,0,.4);color-scheme:dark}}
@@ -248,20 +249,28 @@ body{line-height:1.5}
 .logo svg{width:132px;height:132px;display:block;margin:0 auto 14px;filter:drop-shadow(0 12px 22px rgba(124,92,240,.32))}
 .lcard .logo h2{font-size:32px;font-weight:800;line-height:1.2;margin:0 0 6px}
 .logo h2 span{color:var(--acc)}
+.pin.f{margin:0 0 12px}
+textarea#ptext{margin-bottom:8px}
+.to{margin:12px 0 0;font-family:Fraunces,serif;font-style:italic;font-size:18px;overflow-wrap:anywhere}
+/* font nyaman untuk menulis dan membaca */
+textarea,textarea.tx,input.title,.rin,#pto,.body,.rp span,.note p{font-family:Lora,Georgia,serif}
+textarea,textarea.tx,.body,.note p{font-size:17px;line-height:1.75}
+textarea.tx{padding-left:10px;padding-right:10px}
+.rin,.rp span{font-size:15px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="stars" id="stars"></div>
 <header class="hero">
-  <span class="fl" style="left:6%;top:30px">☁️</span><span class="fl" style="right:24%;top:18px;animation-delay:1s">✨</span><span class="fl" style="right:7%;bottom:50px;animation-delay:2s">🌷</span><span class="fl" style="left:36%;bottom:34px;animation-delay:3s">💌</span><span class="fl" style="left:20%;top:60px;animation-delay:4s;font-size:22px">⭐</span><span class="fl" style="right:40%;top:70px;animation-delay:5s;font-size:24px">🦋</span><span class="fl" style="left:2%;bottom:50px;animation-delay:2.5s">🌙</span>
+  <span class="fl" style="left:6%;top:30px">☁️</span><span class="fl" style="right:24%;top:18px;animation-delay:1s">✨</span><span class="fl" style="right:7%;bottom:50px;animation-delay:2s">🌷</span><span class="fl" style="left:36%;bottom:34px;animation-delay:3s">💌</span><span class="fl" style="left:20%;top:60px;animation-delay:4s;font-size:22px">⭐</span><span class="fl" style="right:40%;top:70px;animation-delay:5s;font-size:24px">🦋</span>
   <div class="in">
-    <div><h1>Ruang Curhat 🌙</h1><p id="greet"></p></div>
-    <div class="hbtns"><button class="hb av-btn" id="pf" title="Profilku" aria-label="Profilku"><img id="hav" alt="" hidden><span id="hem">🙂</span></button><button class="hb" id="ac" title="Ganti warna" aria-label="Ganti warna">🎨</button><button class="hb" id="theme" title="Mode terang atau gelap" aria-label="Ganti tema">🌗</button><button class="hb" id="br" title="Latihan napas" aria-label="Latihan napas">🫧 Napas</button><button class="hb" id="bk" title="Unduh backup" aria-label="Unduh backup">💾 Backup</button><button class="hb" id="rs" title="Pulihkan dari file" aria-label="Pulihkan dari file">📥 Pulihkan</button><input type="file" id="rfile" accept=".json" hidden></div>
+    <div><h1>Self Talk</h1><p id="greet"></p></div>
+    <div class="hbtns"><button class="hb av-btn" id="pf" title="Profilku" aria-label="Profilku"><img id="hav" alt="" hidden><span id="hem">🙂</span></button><button class="hb" id="ac" title="Ganti warna" aria-label="Ganti warna">🎨</button><button class="hb" id="theme" title="Mode terang atau gelap" aria-label="Ganti tema">🔆</button><button class="hb" id="br" title="Latihan napas" aria-label="Latihan napas">🫧 Napas</button><button class="hb" id="bk" title="Unduh backup" aria-label="Unduh backup">💾 Backup</button><button class="hb" id="rs" title="Pulihkan dari file" aria-label="Pulihkan dari file">📥 Pulihkan</button><input type="file" id="rfile" accept=".json" hidden></div>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="marq"><div class="mt">✨ Kamu nggak sendirian ✨ Perasaanmu valid 💗 Pelan-pelan juga nggak apa-apa 🌷 Hari ini kamu sudah berusaha keras 🌙 Tulis, lepaskan, lega 🦋 Kamu berharga 🌈</div></div>
+  <div class="marq"><div class="mt">✨ Kamu nggak sendirian ✨ Perasaanmu valid 💗 Pelan-pelan juga nggak apa-apa 🌷 Hari ini kamu sudah berusaha keras ✨ Tulis, lepaskan, lega 🦋 Kamu berharga 🌈</div></div>
   <div class="tabs"><button class="tab on" id="tP" type="button">📔 <span class="lg">Curhat </span>Pribadi</button><button class="tab" id="tU" type="button">🌍 <span class="lg">Curhat </span>Publik</button><button class="tab" id="tG" type="button">🎲 Tebak<span class="lg">-Tebakan</span></button></div>
   <div class="layout" id="vP">
     <main class="main">
@@ -294,6 +303,8 @@ body{line-height:1.5}
       <h2 class="sh">Curhat publik 🌍</h2>
       <p class="sub">Namamu disamarkan (misalnya “Kelinci Pemalu”). Orang lain bisa membaca, memberi dukungan, dan berkomentar.</p>
       <span class="label">Perasaanmu sekarang</span><div class="moods" id="pmoods"></div>
+      <label class="label" for="pto">To: untuk siapa? 💌</label>
+      <input class="pin f" id="pto" placeholder="Mama, kamu… (opsional)" maxlength="40">
       <textarea class="tx" id="ptext" aria-label="Isi curhat anonim" placeholder="Ceritain isi hatimu… Jangan tulis nama lengkap, alamat, atau nomor HP." maxlength="2000"></textarea>
       <div class="row"><span class="note-s" id="pmsg"></span><div class="end"><button class="btn pri" id="psend" type="button">Kirim anonim 🚀</button></div></div>
       <p class="help">Kalau rasanya berat sekali atau terpikir menyakiti diri, jangan dipendam sendirian. Hubungi <a href="tel:119">119 ext. 8</a> atau buka <a href="https://www.healing119.id" target="_blank" rel="noopener">healing119.id</a> (24 jam).</p>
@@ -317,10 +328,11 @@ body{line-height:1.5}
     </section>
   </div>
 </div>
-<div class="foot"><div class="em">🌸🦋🌙⭐🌷</div><p>Dibuat dengan 💗 untuk semua yang butuh didengar.</p><p style="margin:10px 0 0">Punya ide fitur, rekomendasi, atau saran? Hubungi admin.</p><a class="wabtn" href="https://wa.me/628983792232?text=Halo%2C%20aku%20pengguna%20Ruang%20Curhat.%20Aku%20mau%20kasih%20saran%2Frequest%20fitur%3A%20" target="_blank" rel="noopener">💬 Chat Admin</a></div>
+<div class="foot"><div class="em">🌸🦋⭐🌷</div><p>Dibuat dengan 💗 untuk semua yang butuh didengar.</p><p style="margin:10px 0 0">Punya ide fitur, rekomendasi, atau saran? Hubungi admin.</p><a class="wabtn" href="#" role="button" data-saran>💌 Kirim Saran</a></div>
 <div class="breath" id="breath" hidden><div class="orb"></div><div id="btxt"></div><button class="btn sec" id="bclose" style="color:#fff;border-color:#fff8">Selesai</button></div>
-<a class="wa" href="https://wa.me/628983792232?text=Halo%20Admin%2C%20aku%20pengguna%20Ruang%20Curhat.%20Aku%20mau%20kasih%20saran%2Frequest%20fitur%3A%20" target="_blank" rel="noopener" aria-label="Kirim saran"><span>💬</span><b>Saran</b></a>
-<div class="login" id="login"><div class="lcard"><div class="logo"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><defs><linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ff6b9a'/><stop offset='1' stop-color='#7c5cf0'/></linearGradient></defs><rect width='120' height='120' rx='32' fill='url(#lg)'/><path d='M60 25C37 25 21 39 21 58C21 68 25.500 76 33 81.500L28 98L47.500 89C51.500 90 55.500 90.500 60 90.500C83 90.500 99 77 99 58S83 25 60 25Z' fill='#fff'/><path d='M60 76C48 68.500 41 61.500 41 53.500C41 47.500 45.500 43 51 43C55 43 58.200 45.200 60 48.500C61.800 45.200 65 43 69 43C74.500 43 79 47.500 79 53.500C79 61.500 72 68.500 60 76Z' fill='url(#lg)'/><path d='M99 12l3.200 7.800L110 23l-7.800 3.200L99 34l-3.200-7.800L88 23l7.800-3.200Z' fill='#ffe08a'/></svg><h2>Ruang <span>Curhat</span></h2></div><p id="lmsg">Membuka ruangmu…</p><div id="lbtns" hidden><input class="pin" id="lemail" type="email" inputmode="email" autocomplete="email" placeholder="Email kamu, mis. nama@email.com" aria-label="Email"><p class="note-s" id="lerr" role="alert" style="color:var(--ink);font-weight:800;margin:8px 0 0" hidden></p><button class="btn pri" id="lgo" type="button">✉️ Masuk dengan email</button><button class="btn sec" id="lguest" type="button">Lanjut tanpa email</button><p class="note-s">Email dipakai untuk memisahkan ruang catatanmu di browser ini. Yang dicek hanya domainnya (bagian setelah @) lewat DNS publik, dan email lengkapmu tidak dikirim ke mana pun. Belum ada kode verifikasi atau kata sandi, jadi jangan dipakai di perangkat bersama.</p></div></div></div>
+<a class="wa" href="#" role="button" data-saran aria-label="Kirim saran"><span>💬</span><b>Saran</b></a>
+<div class="modal" id="sm" hidden><div class="mcard"><h3>Kirim Saran 💌</h3><textarea class="pin" id="stext" aria-label="Isi saran" placeholder="Ide fitur, rekomendasi, atau saran…" maxlength="1000" rows="5"></textarea><input class="pin" id="skontak" placeholder="Kontak kamu kalau mau dibalas (opsional)" maxlength="80"><p class="note-s" id="smsg" role="status"></p><div class="row"><button class="btn sec" id="sclose" type="button">Tutup</button><button class="btn pri" id="ssend" type="button">Kirim</button></div></div></div>
+<div class="login" id="login"><div class="lcard"><div class="logo"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><defs><linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ff6b9a'/><stop offset='1' stop-color='#7c5cf0'/></linearGradient></defs><rect width='120' height='120' rx='32' fill='url(#lg)'/><path d='M60 25C37 25 21 39 21 58C21 68 25.500 76 33 81.500L28 98L47.500 89C51.500 90 55.500 90.500 60 90.500C83 90.500 99 77 99 58S83 25 60 25Z' fill='#fff'/><path d='M60 76C48 68.500 41 61.500 41 53.500C41 47.500 45.500 43 51 43C55 43 58.200 45.200 60 48.500C61.800 45.200 65 43 69 43C74.500 43 79 47.500 79 53.500C79 61.500 72 68.500 60 76Z' fill='url(#lg)'/><path d='M99 12l3.200 7.800L110 23l-7.800 3.200L99 34l-3.200-7.800L88 23l7.800-3.200Z' fill='#ffe08a'/></svg><h2>Self <span>Talk</span></h2></div><p id="lmsg">Membuka ruangmu…</p><div id="lbtns" hidden><input class="pin" id="lemail" type="email" inputmode="email" autocomplete="email" placeholder="Email kamu, mis. nama@email.com" aria-label="Email"><p class="note-s" id="lerr" role="alert" style="color:var(--ink);font-weight:800;margin:8px 0 0" hidden></p><button class="btn pri" id="lgo" type="button">✉️ Masuk dengan email</button><button class="btn sec" id="lguest" type="button">Lanjut tanpa email</button><p class="note-s">Email dipakai untuk memisahkan ruang catatanmu di browser ini. Yang dicek hanya domainnya (bagian setelah @) lewat DNS publik, dan email lengkapmu tidak dikirim ke mana pun. Belum ada kode verifikasi atau kata sandi, jadi jangan dipakai di perangkat bersama.</p></div></div></div>
 <div class="modal" id="pm" hidden><div class="mcard"><h3 id="ptitle">Profilku</h3><div class="pav big" id="pav2"></div><h4 class="sec">Karakter siap pakai</h4><div class="presets" id="presets"></div><h4 class="sec">Kustom karakter 🎨 <button class="chip" id="rnd" type="button">🎲 Acak</button></h4><div id="opts"></div><h4 class="sec">Atau pakai emoji</h4><div class="fchips" id="emos"></div><h4 class="sec">Atau pakai fotomu sendiri</h4><input type="file" id="pfile" accept="image/*" hidden><button class="btn sec" id="ppick" type="button">📷 Ganti foto</button> <button class="btn sec" id="prm" type="button">Hapus foto</button><input class="pin" id="pn" placeholder="Nama panggilan" maxlength="30"><textarea class="pin" id="pb" placeholder="Bio singkat" maxlength="140" rows="3"></textarea><div class="row"><button class="btn sec" id="pcancel" type="button">Batal</button><button class="btn pri" id="psave" type="button">Simpan</button></div><p class="note-s">Profil hanya terlihat olehmu. Di Curhat Publik kamu tetap anonim.</p></div></div>
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
@@ -519,12 +531,45 @@ $("#rfile").onchange=async e=>{
   }catch(err){alert("File backup tidak valid.")}
 };
 
+// "untuk siapa" & lagu bisa disimpan di dalam teks kalau aturan database menolak kolom baru
+const MARK="\n\u2063";
+function unpack(p){
+  const i=(p.text||"").lastIndexOf(MARK);let x={};
+  if(i>=0){try{x=JSON.parse(p.text.slice(i+MARK.length))}catch(e){x=null}}
+  return i>=0&&x?{text:p.text.slice(0,i),to:x.to||"",song:x.song||""}:{text:p.text,to:p.to||"",song:p.song||""};
+}
+
+// ===== form saran (hanya admin yang bisa membaca, lewat Firebase Console) =====
+document.querySelectorAll("[data-saran]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#smsg").textContent="";$("#sm").hidden=false;$("#stext").focus()}));
+$("#sclose").onclick=()=>{$("#sm").hidden=true};
+$("#ssend").onclick=async()=>{
+  const t=$("#stext").value.trim(),k=$("#skontak").value.trim(),m=$("#smsg"),b=$("#ssend");
+  if(!t){m.textContent="Tulis dulu sarannya ya.";return}
+  if(!pdb){m.textContent="Belum tersambung. Cek koneksi, lalu coba lagi.";return}
+  b.disabled=true;m.textContent="Mengirim…";
+  const d={text:t,a:tok,created:Date.now()};if(k)d.kontak=k;
+  try{await pdb.collection("saran").doc("s_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)).set(d);$("#stext").value=$("#skontak").value="";m.textContent="Terkirim, makasih ya 💗"}
+  catch(e){m.textContent="Belum bisa kirim. Coba lagi nanti."}
+  b.disabled=false;
+};
+
 // ===== curhat publik =====
 $("#psend").onclick=async()=>{
   const t=$("#ptext").value.trim();if(!t||!pdb)return;
+  const to=$("#pto").value.trim();
   $("#psend").disabled=true;$("#pmsg").textContent="";
-  try{await pdb.collection("public").doc("p_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)).set({text:t,mood:pmood,a:tok,created:Date.now()});$("#ptext").value=""}
-  catch(e){$("#pmsg").textContent="Belum bisa kirim. Cek koneksi atau izin akses, lalu coba lagi."}
+  const extra={};if(to)extra.to=to;
+  const ref=pdb.collection("public").doc("p_"+Date.now()+"_"+Math.random().toString(36).slice(2,6)),base={text:t,mood:pmood,a:tok,created:Date.now()};
+  try{
+    try{await ref.set({...base,...extra})}
+    catch(e){
+      if(!Object.keys(extra).length)throw e;
+      const packed=t+MARK+JSON.stringify(extra);
+      if(packed.length>2000){$("#pmsg").textContent="Tulisannya kepanjangan. Pendekkan sedikit, lalu kirim lagi.";$("#psend").disabled=false;return}
+      await ref.set({...base,text:packed});
+    }
+    $("#ptext").value=$("#pto").value="";
+  }catch(e){$("#pmsg").textContent="Belum bisa kirim. Cek koneksi atau izin akses, lalu coba lagi."}
   $("#psend").disabled=false;
 };
 async function shareAnon(n){
@@ -544,7 +589,9 @@ function renderPub(){
     const w=document.createElement("div");w.className="who";
     const av=document.createElement("div");av.className="av";av.textContent=al.emo;
     const nm=document.createElement("div");const b=document.createElement("b");b.textContent=al.name+" "+(p.mood||"");const sm=document.createElement("small");sm.textContent=ago(p.created);nm.append(b,sm);w.append(av,nm);el.appendChild(w);
-    const bd=document.createElement("div");bd.className="body";bd.textContent=p.text;el.appendChild(bd);
+    const u=unpack(p);
+    if(u.to){const h=document.createElement("p");h.className="to";h.textContent="To: "+u.to+" 💌";el.appendChild(h)}
+    const bd=document.createElement("div");bd.className="body";bd.textContent=u.text;el.appendChild(bd);
     const rs=replies.filter(r=>r.pid===p.id&&!r.x);const rxs=replies.filter(r=>r.pid===p.id&&r.x);
     const rr=document.createElement("div");rr.className="acts";
     ["🤗","💪","❤️","🙏"].forEach(em=>{const mine=rxs.find(r=>r.emoji===em&&r.a===tok);const n=rxs.filter(r=>r.emoji===em).length;const b=document.createElement("button");b.className="rx"+(mine?" on":"");b.textContent=em+(n?" "+n:"");b.onclick=async()=>{const id="x_"+p.id+"_"+tok+"_"+em.codePointAt(0);try{if(mine)await pdb.collection("replies").doc(mine.id).delete();else await pdb.collection("replies").doc(id).set({pid:p.id,emoji:em,x:true,a:tok,created:Date.now()})}catch(e){}};rr.appendChild(b)});el.appendChild(rr);
@@ -577,7 +624,7 @@ function extras(){
     const bar=document.createElement("div");bar.className="mbar";bar.style.height=(10+Math.min(ns.length,5)*14)+"px";bar.style.background=ns.length?colorOf(ns[0].mood):"var(--line)";
     const l=document.createElement("small");l.textContent=dd.toLocaleDateString("id-ID",{weekday:"short"});cell.append(e,bar,l);mc.appendChild(cell)}
 }
-const AFF=["Kamu sudah melakukan yang terbaik hari ini 💗","Boleh istirahat, dunia bisa nunggu 🌙","Perasaanmu valid, semuanya.","Satu langkah kecil tetap maju 🌷","Kamu lebih kuat dari yang kamu kira 💪","Tarik napas dulu, pelan-pelan aja 🫧","Aku bangga sama kamu karena mau nulis 🦋"];
+const AFF=["Kamu sudah melakukan yang terbaik hari ini 💗","Boleh istirahat, dunia bisa nunggu ☕","Perasaanmu valid, semuanya.","Satu langkah kecil tetap maju 🌷","Kamu lebih kuat dari yang kamu kira 💪","Tarik napas dulu, pelan-pelan aja 🫧","Aku bangga sama kamu karena mau nulis 🦋"];
 let ai=Math.floor(Math.random()*AFF.length);const say=()=>{$("#bub").textContent=AFF[ai++%AFF.length]};
 $(".mas").onclick=say;say();setInterval(say,15000);
 $("#mem").onclick=()=>{if(!notes.length){$("#bub").textContent="Belum ada catatan lama, tulis dulu yuk! ✍️";return}const n=notes[Math.floor(Math.random()*notes.length)];$("#bub").textContent="📜 "+new Date(n.created).toLocaleDateString("id-ID")+": "+(n.title||n.text||"").slice(0,100)};
@@ -591,7 +638,7 @@ let bti;$("#br").onclick=()=>{$("#breath").hidden=false;let k=0;const f=()=>{$("
 $("#bclose").onclick=()=>{$("#breath").hidden=true;clearInterval(bti)};
 for(let i=0;i<46;i++){const s=document.createElement("span");s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*100+"vh";s.style.animationDelay=Math.random()*3+"s";$("#stars").appendChild(s)}
 let prof={name:"",bio:"",emoji:"",photo:null},viewer=null,draft=null;
-const EMO=["🙂","😺","🐰","🦊","🐼","🦋","🌸","🌙","⭐","🐻","🦄","🍀"];
+const EMO=["🙂","😺","🐰","🦊","🐼","🦋","🌸","🌈","⭐","🐻","🦄","🍀"];
 function showLogin(){$("#lmsg").textContent="Masukkan emailmu untuk membuka ruang catatan pribadimu.";$("#lbtns").hidden=false;$("#lemail").focus()}
 function localReady(){
   viewer=em?{name:em.split("@")[0]}:null;
